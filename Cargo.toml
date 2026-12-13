@@ -1,0 +1,31 @@
+[package]
+name = "winman"
+version = "0.1.0"
+edition = "2021"
+description = "Rust + GPU 原生绘制的 Windows 设备管理器 / 资源管理器"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = [
+    "glow",
+    "default_fonts",
+] }
+egui = "0.31"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Storage_FileSystem",
+    "Win32_System_SystemInformation",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_Properties",
+    "Win32_System_Registry",
+    "Win32_System_Time",
+] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
