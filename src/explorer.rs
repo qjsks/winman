@@ -515,7 +515,7 @@ impl Explorer {
 
                         for &i in &vis {
                             let e = &self.entries[i];
-                            let icon = if e.is_dir { "▸" } else { "·" };
+                            let icon = if e.is_dir { "> " } else { "   " };
                             let col = if e.is_dir {
                                 egui::Color32::from_rgb(120, 180, 255)
                             } else {
@@ -525,8 +525,7 @@ impl Explorer {
                                 egui::Label::new(
                                     egui::RichText::new(format!("{icon} {}", e.name)).color(col),
                                 )
-                                .sense(egui::Sense::click())
-                                .truncate(),
+                                .sense(egui::Sense::click()),
                             );
                             if resp.clicked() {
                                 new_sel = Some(i);

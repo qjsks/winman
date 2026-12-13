@@ -7,11 +7,16 @@ mod fonts;
 mod util;
 
 fn main() -> eframe::Result<()> {
+    let mut vp = egui::ViewportBuilder::default()
+        .with_inner_size([1220.0, 780.0])
+        .with_min_inner_size([880.0, 540.0])
+        .with_title("WinMan · 设备管理器 / 资源管理器");
+    if std::env::var("WINMAN_MAX").is_ok() {
+        vp = vp.with_maximized(true);
+    }
+
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_inner_size([1220.0, 780.0])
-            .with_min_inner_size([880.0, 540.0])
-            .with_title("WinMan · 设备管理器 / 资源管理器"),
+        viewport: vp,
         renderer: eframe::Renderer::Glow,
         vsync: true,
         ..Default::default()

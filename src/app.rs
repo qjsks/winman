@@ -16,8 +16,12 @@ pub struct WinManApp {
 
 impl WinManApp {
     pub fn new(_cc: &eframe::CreationContext<'_>) -> Self {
+        let tab = match std::env::var("WINMAN_TAB").as_deref() {
+            Ok("devices") => Tab::Devices,
+            _ => Tab::Explorer,
+        };
         Self {
-            tab: Tab::Explorer,
+            tab,
             explorer: explorer::Explorer::new(),
             devices: devices::Devices::new(),
         }

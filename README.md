@@ -4,6 +4,15 @@
 
 思路参考 [Ray-lea/Argus](https://github.com/Ray-lea/Argus)：纯 Rust、直接调 Win32 API、不套 WebView 浏览器内核，界面交给 GPU 渲染。
 
+![资源管理器](docs/explorer.png)
+
+![设备管理器](docs/devices.png)
+
+## 下载
+
+[Releases](https://github.com/qjsks/winman/releases) 里有编译好的单文件 `winman.exe`（约 4.4 MB，无需运行库）。
+
+
 ## 特性
 
 ### 资源管理器

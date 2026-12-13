@@ -29,6 +29,9 @@ impl Device {
 }
 
 fn class_cn(raw: &str) -> String {
+    if raw.trim().is_empty() {
+        return "其他设备".to_owned();
+    }
     let cn = match raw {
         "Display" => "显示适配器",
         "Net" => "网络适配器",
@@ -353,19 +356,19 @@ impl Devices {
                     }
 
                     ui.add_space(6.0);
-                    ui.label(egui::RichText::new(format!("▾ {cls}")).strong().size(15.0));
+                    ui.label(egui::RichText::new(&cls).strong().size(15.0));
                     ui.add_space(2.0);
 
                     for i in shown {
                         let d = &self.list[i];
                         let healthy = d.healthy();
-                        let icon = if healthy { "✓" } else { "⚠" };
                         let color = if healthy {
                             egui::Color32::from_rgb(120, 200, 130)
                         } else {
                             egui::Color32::from_rgb(240, 160, 80)
                         };
-                        let text = egui::RichText::new(format!("{icon}  {}", d.name)).color(
+                        let prefix = if healthy { "  " } else { "! " };
+                        let text = egui::RichText::new(format!("{prefix}{}", d.name)).color(
                             if healthy {
                                 ui.visuals().text_color()
                             } else {
@@ -373,9 +376,7 @@ impl Devices {
                             },
                         );
                         let resp = ui.add(
-                            egui::Label::new(text)
-                                .sense(egui::Sense::click())
-                                .truncate(),
+                            egui::Label::new(text).sense(egui::Sense::click()),
                         );
                         if resp.clicked() {
                             open_selected = Some(i);

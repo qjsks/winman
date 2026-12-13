@@ -29,12 +29,13 @@ pub fn install(ctx: &egui::Context) {
         fonts
             .font_data
             .insert("cjk".to_owned(), Arc::new(egui::FontData::from_owned(bytes)));
+        // 追加到末尾：默认字体（含 emoji/符号）优先，缺字才回落到中文字体
         for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
             fonts
                 .families
                 .entry(family)
                 .or_default()
-                .insert(0, "cjk".to_owned());
+                .push("cjk".to_owned());
         }
     } else {
         eprintln!("[font] 没找到中文字体，界面里的中文会显示成方块");
